@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>篮球忘了带球</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="court.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>篮球忘了带球</h1>
+      <div class="scoreboard">
+        <time id="clock" role="timer" aria-label="剩余时间">05:00</time>
+        <div class="score" aria-label="黑队零分，白队零分">
+          <span class="swatch" aria-hidden="true"></span>0
+          <span aria-hidden="true">–</span>0<span class="swatch white" aria-hidden="true"></span>
+        </div>
+      </div>
+      <button id="restart" type="button">重开</button>
+    </header>
+
+    <div class="arena">
+      <canvas id="court" width="560" height="314" tabindex="0" aria-label="3 对 3 篮球半场" aria-describedby="controls"></canvas>
+      <section id="team-menu" class="court-menu" aria-labelledby="team-label">
+        <h2 id="team-label">选择队伍</h2>
+        <div class="team-options">
+          <button type="button" data-team="black"><span class="swatch" aria-hidden="true"></span> 黑队</button>
+          <button type="button" data-team="white"><span class="swatch white" aria-hidden="true"></span> 白队</button>
+        </div>
+      </section>
+      <section id="result" class="court-menu" aria-labelledby="result-label" hidden>
+        <h2 id="result-label">时间到，0–0 平局</h2>
+        <button id="play-again" type="button">再来一场</button>
+      </section>
+    </div>
+
+    <footer>
+      <p>忘带球了。</p>
+      <div id="controls" class="controls">
+        <span><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</span>
+        <span><kbd>Tab</kbd> 切换队员</span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
